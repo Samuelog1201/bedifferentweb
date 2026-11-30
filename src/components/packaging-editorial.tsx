@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EditorialLightboxTrigger } from "@/components/editorial-lightbox";
 
 export function PackagingEditorial() {
   return (
@@ -13,23 +14,35 @@ export function PackagingEditorial() {
         </div>
         <div className="packaging-images">
           <figure className="packaging-image-wide">
-            <Image
+            <EditorialLightboxTrigger
               alt="Empaque BeDifferent con stickers y tarjeta de marca sobre una superficie de madera"
-              height={941}
-              sizes="(max-width: 700px) 100vw, 52vw"
+              caption="01 / UN MENSAJE DESDE EL PRIMER MOMENTO"
               src="/images/editorial/packaging-horizontal.jpg"
-              width={1672}
-            />
+            >
+              <Image
+                alt="Empaque BeDifferent con stickers y tarjeta de marca sobre una superficie de madera"
+                height={941}
+                sizes="(max-width: 700px) 100vw, 52vw"
+                src="/images/editorial/packaging-horizontal.jpg"
+                width={1672}
+              />
+            </EditorialLightboxTrigger>
             <figcaption>01 / UN MENSAJE DESDE EL PRIMER MOMENTO</figcaption>
           </figure>
           <figure className="packaging-image-tall">
-            <Image
-              alt="Vista vertical del empaque BeDifferent y sus detalles gráficos"
-              height={1514}
-              sizes="(max-width: 700px) 62vw, 25vw"
-              src="/images/editorial/packaging-vertical.jpg"
-              width={1039}
-            />
+            <EditorialLightboxTrigger
+              alt="Grupo de amigos usando camisetas BeDifferent en un gimnasio"
+              caption="MORE THAN CLOTHING."
+              src="/images/editorial/more-than-clothing.jpg"
+            >
+              <Image
+                alt="Grupo de amigos usando camisetas BeDifferent en un gimnasio"
+                height={4069}
+                sizes="(max-width: 700px) 62vw, 25vw"
+                src="/images/editorial/more-than-clothing.jpg"
+                width={2264}
+              />
+            </EditorialLightboxTrigger>
             <figcaption>MORE THAN CLOTHING.</figcaption>
           </figure>
         </div>

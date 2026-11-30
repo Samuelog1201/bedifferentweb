@@ -15,6 +15,60 @@ test("home links to the public collection", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Vístete diferente/ })).toBeVisible();
 });
 
+test("editorial photography opens accessibly and fits desktop and mobile", async ({ page }, testInfo) => {
+  const width = testInfo.project.name.includes("mobile") ? 390 : 1440;
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto("/");
+
+  const heroTrigger = page.getByRole("button", { name: "Ampliar fotografía: 01 / DISCIPLINE IN MOTION" });
+  const heroBounds = await heroTrigger.boundingBox();
+  await heroTrigger.click({ position: { x: (heroBounds?.width ?? width) - 5, y: 100 } });
+  const dialog = page.getByRole("dialog", { name: "Fotografía ampliada" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("01 / DISCIPLINE IN MOTION")).toBeVisible();
+  const modalImage = dialog.locator(".editorial-lightbox-image");
+  await expect.poll(
+    () => modalImage.evaluate((image) => (image as HTMLImageElement).naturalWidth),
+    { timeout: 15_000 },
+  ).toBeGreaterThan(0);
+  await expect(modalImage).toHaveCSS("object-fit", "contain");
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+  await modalImage.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await expect(heroTrigger).toBeFocused();
+
+  const animeTrigger = page.getByRole("button", { name: "Ampliar fotografía: ANIME / PRÓXIMAMENTE" });
+  await animeTrigger.click();
+  await expect(dialog.getByText("ANIME / PRÓXIMAMENTE")).toBeVisible();
+  await dialog.getByRole("button", { name: "Cerrar fotografía ampliada" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  const packagingBagTrigger = page.getByRole("button", { name: /Ampliar fotografía: 01 \/ UN MENSAJE DESDE EL PRIMER MOMENTO/ });
+  await packagingBagTrigger.click();
+  await expect(dialog.getByText("01 / UN MENSAJE DESDE EL PRIMER MOMENTO")).toBeVisible();
+  await dialog.getByRole("button", { name: "Cerrar fotografía ampliada" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  const packagingTrigger = page.getByRole("button", { name: "Ampliar fotografía: MORE THAN CLOTHING." });
+  await packagingTrigger.click();
+  await expect(dialog.getByText("MORE THAN CLOTHING.")).toBeVisible();
+  await dialog.evaluate((element) => (element as HTMLElement).click());
+  await expect(dialog).toHaveCount(0);
+
+  await page.goto("/nosotros");
+  const communityTrigger = page.getByRole("button", { name: /Ampliar fotografía: BE DIFFERENT \/ HISTORIAS REALES/ });
+  await communityTrigger.click();
+  await expect(dialog.getByText(/BE DIFFERENT \/ HISTORIAS REALES/)).toBeVisible();
+  await dialog.getByRole("button", { name: "Cerrar fotografía ampliada" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  const layout = await page.evaluate(() => ({ viewportWidth: innerWidth, documentWidth: document.documentElement.scrollWidth }));
+  expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+});
+
 test("official BD favicon metadata and icon assets are served without Next.js defaults", async ({ page, request }) => {
   await page.goto("/");
   const iconLinks = await page.locator('head link[rel~="icon"]').evaluateAll((links) =>

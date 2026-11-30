@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { EditorialLightboxTrigger } from "@/components/editorial-lightbox";
 
 const collections: {
   name: string;
@@ -43,7 +44,13 @@ export function CollectionEditorial() {
           <article className={collection.className} key={collection.name}>
             {collection.comingSoon ? (
               <div className="collection-editorial-image collection-editorial-image-upcoming">
-                <Image alt={collection.alt} className="collection-editorial-photo" height={2200} sizes="(max-width: 700px) 100vw, 50vw" src={collection.image} width={2011} />
+                <EditorialLightboxTrigger
+                  alt={collection.alt}
+                  caption={`${collection.name} / PRÓXIMAMENTE`}
+                  src={collection.image}
+                >
+                  <Image alt={collection.alt} className="collection-editorial-photo" height={2200} sizes="(max-width: 700px) 100vw, 50vw" src={collection.image} width={2011} />
+                </EditorialLightboxTrigger>
                 <span className="collection-coming-soon">PRÓXIMAMENTE</span>
                 <span className="collection-image-number">BD / {collection.number}</span>
               </div>

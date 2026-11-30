@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { EditorialLightboxProvider, EditorialLightboxTrigger } from "@/components/editorial-lightbox";
 
 export const metadata: Metadata = {
   title: "Nuestra filosofía | BeDifferent",
@@ -34,6 +35,7 @@ const pillars = [
 
 export default function AboutPage() {
   return (
+    <EditorialLightboxProvider>
     <main>
       <SiteHeader />
       <div className="philosophy-page" id="main-content" tabIndex={-1}>
@@ -62,13 +64,19 @@ export default function AboutPage() {
             </div>
           </div>
           <figure className="philosophy-origin-image">
-            <Image
+            <EditorialLightboxTrigger
               alt="Clientes reciben su pedido BeDifferent durante una entrega en el gimnasio"
-              height={1469}
-              sizes="(max-width: 700px) 100vw, 88vw"
+              caption="BE DIFFERENT / HISTORIAS REALES — COMUNIDAD EN MOVIMIENTO"
               src="/images/editorial/community-delivery.jpg"
-              width={2200}
-            />
+            >
+              <Image
+                alt="Clientes reciben su pedido BeDifferent durante una entrega en el gimnasio"
+                height={1469}
+                sizes="(max-width: 700px) 100vw, 88vw"
+                src="/images/editorial/community-delivery.jpg"
+                width={2200}
+              />
+            </EditorialLightboxTrigger>
             <figcaption><span>BE DIFFERENT / HISTORIAS REALES</span><span>COMUNIDAD EN MOVIMIENTO</span></figcaption>
           </figure>
         </section>
@@ -82,7 +90,9 @@ export default function AboutPage() {
           <div className="philosophy-photo-grid">
             {disciplines.map((discipline) => (
               <figure className={discipline.className} key={discipline.label}>
-                <Image alt={discipline.alt} height={1000} sizes="(max-width: 700px) 100vw, 33vw" src={discipline.image} width={780} />
+                <EditorialLightboxTrigger alt={discipline.alt} caption={discipline.label} src={discipline.image}>
+                  <Image alt={discipline.alt} height={1000} sizes="(max-width: 700px) 100vw, 33vw" src={discipline.image} width={780} />
+                </EditorialLightboxTrigger>
                 <figcaption>{discipline.label}</figcaption>
               </figure>
             ))}
@@ -127,5 +137,6 @@ export default function AboutPage() {
       </div>
       <SiteFooter />
     </main>
+    </EditorialLightboxProvider>
   );
 }

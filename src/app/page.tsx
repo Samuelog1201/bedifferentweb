@@ -6,25 +6,34 @@ import { SiteFooter } from "@/components/site-footer";
 import { ProductCard } from "@/components/product-card";
 import { CollectionEditorial } from "@/components/collection-editorial";
 import { PackagingEditorial } from "@/components/packaging-editorial";
+import { EditorialLightboxProvider, EditorialLightboxTrigger } from "@/components/editorial-lightbox";
 import { getFeaturedProducts } from "@/lib/data/products";
 
 export default async function Home() {
   const featured = await getFeaturedProducts();
 
   return (
+    <EditorialLightboxProvider>
     <main>
       <SiteHeader />
       <section className="hero-section" id="main-content" tabIndex={-1}>
         <div className="hero-image-wrap">
-          <Image
+          <EditorialLightboxTrigger
             alt="Atleta entrenando de espaldas con la camiseta negra BeDifferent en el gimnasio"
-            className="hero-photo"
-            fetchPriority="high"
-            height={2200}
-            sizes="(max-width: 700px) 100vw, 68vw"
+            caption="01 / DISCIPLINE IN MOTION"
+            className="hero-lightbox-trigger"
             src="/images/editorial/hero-black-training.jpg"
-            width={1469}
-          />
+          >
+            <Image
+              alt="Atleta entrenando de espaldas con la camiseta negra BeDifferent en el gimnasio"
+              className="hero-photo"
+              fetchPriority="high"
+              height={2200}
+              sizes="(max-width: 700px) 100vw, 68vw"
+              src="/images/editorial/hero-black-training.jpg"
+              width={1469}
+            />
+          </EditorialLightboxTrigger>
           <span className="hero-photo-caption">01 / DISCIPLINE IN MOTION</span>
         </div>
         <div className="hero-index"><span>BE DIFFERENT · COLOMBIA</span><span>PRIMERA COLECCIÓN</span></div>
@@ -76,5 +85,6 @@ export default async function Home() {
       </section>
       <SiteFooter />
     </main>
+    </EditorialLightboxProvider>
   );
 }
