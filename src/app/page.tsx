@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProductCard } from "@/components/product-card";
 import { CollectionEditorial } from "@/components/collection-editorial";
+import { PackagingEditorial } from "@/components/packaging-editorial";
 import { getFeaturedProducts } from "@/lib/data/products";
 
 export default async function Home() {
@@ -13,12 +15,24 @@ export default async function Home() {
     <main>
       <SiteHeader />
       <section className="hero-section" id="main-content" tabIndex={-1}>
+        <div className="hero-image-wrap">
+          <Image
+            alt="Atleta entrenando de espaldas con la camiseta negra BeDifferent en el gimnasio"
+            className="hero-photo"
+            fetchPriority="high"
+            height={2200}
+            sizes="(max-width: 700px) 100vw, 68vw"
+            src="/images/editorial/hero-black-training.jpg"
+            width={1469}
+          />
+          <span className="hero-photo-caption">01 / DISCIPLINE IN MOTION</span>
+        </div>
         <div className="hero-index"><span>BE DIFFERENT · COLOMBIA</span><span>PRIMERA COLECCIÓN</span></div>
         <div className="hero-copy">
-          <p className="eyebrow">DISCIPLINE MAKES THE DIFFERENCE.</p>
-          <h1 className="hero-wordmark"><span className="hero-wordmark-be">BE</span><span className="hero-wordmark-different">DIFFERENT.</span></h1>
+          <p className="eyebrow">FITNESS LIFESTYLE / COLOMBIA</p>
+          <h1 className="hero-headline">DISCIPLINE<br />MAKES THE<br /><em>DIFFERENCE.</em></h1>
           <div className="hero-bottom">
-            <p>Fitness Lifestyle para acompañarte<br />dentro y fuera del entrenamiento.</p>
+            <p><strong>MORE THAN CLOTHING.</strong><br />Una mentalidad que te acompaña<br />dentro y fuera del entrenamiento.</p>
             <Link className="button button-light" href="/catalogo">Descubre la colección <ArrowUpRight aria-hidden="true" size={16} /></Link>
           </div>
         </div>
@@ -51,6 +65,8 @@ export default async function Home() {
           <div className="collection-note"><span className="note-number">BE DIFFERENT</span><p>Aún no hay piezas<br />destacadas.</p><Link className="button button-outline" href="/catalogo">Explorar catálogo <ArrowUpRight aria-hidden="true" size={15} /></Link></div>
         )}
       </section>
+
+      <PackagingEditorial />
 
       <section className="contact-band">
         <p className="eyebrow">DISCIPLINE MAKES THE DIFFERENCE.</p>

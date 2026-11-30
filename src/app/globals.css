@@ -1851,3 +1851,204 @@ body,
     aspect-ratio: 3 / 2;
   }
 }
+
+/* BeDifferent campaign photography: keep the garments and real-life color intact. */
+.hero-section {
+  isolation: isolate;
+  min-height: clamp(660px, calc(100svh - 76px), 900px);
+  background: var(--color-ink);
+}
+.hero-image-wrap {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: min(70%, 1120px);
+  overflow: hidden;
+  background: var(--color-charcoal);
+}
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.hero-image-wrap::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-ink) 0%, rgb(10 10 10 / 94%) 9%, rgb(10 10 10 / 64%) 34%, rgb(10 10 10 / 10%) 78%),
+    linear-gradient(0deg, rgb(10 10 10 / 44%), transparent 35%);
+  content: "";
+}
+.hero-photo-caption {
+  position: absolute;
+  z-index: 1;
+  right: clamp(20px, 4vw, 58px);
+  bottom: 30px;
+  color: rgb(246 244 239 / 75%);
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+.hero-index { z-index: 2; }
+.hero-copy { z-index: 2; width: min(780px, 62vw); }
+.hero-copy .eyebrow { color: var(--color-sand); }
+.hero-copy h1.hero-headline {
+  max-width: 800px;
+  margin: 28px 0 0;
+  font-family: var(--font-condensed);
+  font-size: clamp(76px, 10.2vw, 144px);
+  font-weight: 400;
+  letter-spacing: .005em;
+  line-height: .78;
+  text-wrap: initial;
+}
+.hero-copy h1.hero-headline em { color: var(--color-sand); font-style: normal; }
+.hero-bottom { max-width: 720px; align-items: end; margin-top: 44px; }
+.hero-bottom p { color: rgb(246 244 239 / 82%); }
+.hero-bottom p strong { color: var(--color-sand); letter-spacing: .13em; }
+.hero-side-note { z-index: 2; }
+
+.collection-image-duo .collection-editorial-photo { object-fit: contain; }
+.collection-overview .collection-editorial-image { aspect-ratio: 1.5; }
+
+.packaging-section {
+  padding: clamp(38px, 5vw, 68px) clamp(22px, 6vw, 90px) clamp(76px, 9vw, 124px);
+  color: var(--color-raw-white);
+  background: var(--color-ink);
+}
+.packaging-section > .section-kicker { border-color: var(--rule-light); }
+.packaging-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, .72fr) minmax(0, 1.45fr);
+  gap: clamp(32px, 7vw, 108px);
+  align-items: center;
+  padding-top: clamp(46px, 7vw, 90px);
+}
+.packaging-copy { max-width: 450px; }
+.packaging-copy .eyebrow { color: var(--color-sand); }
+.packaging-copy h2 {
+  margin: 22px 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 6.4vw, 88px);
+  line-height: .86;
+  text-transform: uppercase;
+}
+.packaging-copy h2 em { color: var(--color-sand); font-style: normal; }
+.packaging-copy > p:not(.eyebrow) {
+  max-width: 39ch;
+  color: rgb(246 244 239 / 72%);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.packaging-index {
+  display: inline-block;
+  border-top: 1px solid var(--rule-light);
+  padding-top: 13px;
+  margin-top: 22px;
+  color: var(--color-sand);
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.packaging-images {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(150px, .7fr);
+  gap: 12px;
+  align-items: center;
+}
+.packaging-images figure {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: var(--color-charcoal);
+}
+.packaging-image-wide { aspect-ratio: 1.5; }
+.packaging-image-tall { aspect-ratio: .69; }
+.packaging-images img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.packaging-images figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: 1px solid rgb(246 244 239 / 25%);
+  padding: 11px 12px;
+  color: var(--color-raw-white);
+  background: rgb(10 10 10 / 72%);
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+
+.philosophy-origin-image img { height: auto; max-height: 600px; filter: none; object-fit: contain; object-position: center 50%; }
+.philosophy-photo-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.philosophy-photo img { filter: none; object-fit: contain; }
+.philosophy-photo-training,
+.philosophy-photo-community { height: auto; aspect-ratio: .72; }
+.philosophy-photo-training img { object-position: center 42%; }
+.philosophy-photo-community img { object-position: center 42%; }
+
+@media (max-width: 800px) {
+  .hero-copy { width: min(680px, 76vw); }
+  .hero-copy h1.hero-headline { font-size: clamp(76px, 12vw, 112px); }
+  .packaging-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px; }
+  .packaging-images { grid-template-columns: 1fr; }
+  .packaging-image-wide { aspect-ratio: 1.35; }
+  .packaging-image-tall { width: min(52%, 230px); aspect-ratio: .69; justify-self: end; margin-top: -46px !important; }
+}
+@media (max-width: 700px) {
+  .hero-section { min-height: 740px; align-items: flex-start; padding: 160px 22px 96px; }
+  .hero-image-wrap { width: 100%; }
+  .hero-photo { object-position: center 38%; }
+  .hero-image-wrap::after {
+    background:
+      linear-gradient(90deg, rgb(10 10 10 / 80%), rgb(10 10 10 / 26%)),
+      linear-gradient(0deg, var(--color-ink), transparent 50%);
+  }
+  .hero-copy { width: 100%; }
+  .hero-copy h1.hero-headline { font-size: clamp(70px, 16vw, 108px); }
+  .hero-bottom { align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 34px; }
+  .hero-side-note { display: none; }
+  .hero-photo-caption { right: 20px; bottom: 20px; font-size: 8px; }
+  .packaging-layout { grid-template-columns: 1fr; gap: 32px; }
+  .packaging-copy h2 { font-size: clamp(56px, 14vw, 82px); }
+  .packaging-images { grid-template-columns: minmax(0, 1fr) minmax(100px, .62fr); align-items: start; }
+  .packaging-image-wide { aspect-ratio: .9; }
+  .packaging-image-tall { width: 100%; aspect-ratio: .69; margin-top: 54px !important; }
+  .packaging-images figcaption { padding: 9px 8px; font-size: 7px; }
+  .philosophy-photo-grid { grid-template-columns: 1fr 1fr; }
+  .philosophy-photo-training,
+  .philosophy-photo-community { height: auto; aspect-ratio: .72; }
+}
+@media (max-width: 420px) {
+  .hero-section { min-height: 720px; padding-inline: 18px; }
+  .hero-copy h1.hero-headline { font-size: clamp(64px, 16vw, 78px); }
+  .hero-index { right: 18px; left: 18px; }
+  .packaging-images { grid-template-columns: 1fr; }
+  .packaging-image-wide { aspect-ratio: 1.2; }
+  .packaging-image-tall { width: 58%; margin-top: -26px !important; }
+  .philosophy-photo-grid { grid-template-columns: 1fr; }
+  .philosophy-photo-training,
+  .philosophy-photo-community { aspect-ratio: .88; }
+}
+
+/* Keep Original as one collection and mark Anime as editorial preview only. */
+.collection-anime .collection-editorial-image-upcoming {
+  aspect-ratio: 1.14;
+  background: var(--color-black);
+}
+.collection-anime .collection-editorial-image-upcoming img {
+  object-fit: contain;
+  background: var(--color-black);
+}
+.collection-coming-soon {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  border: 1px solid rgb(201 188 166 / 72%);
+  padding: 10px 12px;
+  color: var(--color-black);
+  background: var(--color-sand);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+.collection-editorial-meta-upcoming {
+  grid-template-columns: minmax(0, 1fr) minmax(130px, .7fr);
+}
+@media (max-width: 700px) {
+  .collection-editorial-meta-upcoming { grid-template-columns: minmax(0, 1fr); }
+}

@@ -7,26 +7,26 @@ const collections: {
   number: string;
   image: string;
   alt: string;
-  backImage?: string;
   note: string;
   className: string;
+  comingSoon?: boolean;
 }[] = [
   {
     name: "ORIGINAL",
     number: "01",
-    image: "/images/collections/original-front.jpg",
-    alt: "Camiseta negra Original BeDifferent, vista frontal",
-    backImage: "/images/collections/original-back.jpg",
-    note: "BE DIFFERENT AL FRENTE. DISCIPLINE MAKES THE DIFFERENCE. EN VERTICAL.",
-    className: "collection-editorial-card collection-original",
+    image: "/images/editorial/collection-overview.jpg",
+    alt: "Las cuatro camisetas de la colección Original BeDifferent en tonos beige, negro y gris",
+    note: "UNA MISMA MENTALIDAD. DIFERENTES TONOS Y FORMAS DE EXPRESARLA.",
+    className: "collection-editorial-card collection-original collection-overview",
   },
   {
-    name: "BE DIFFERENT × ANIME",
+    name: "ANIME",
     number: "02",
     image: "/images/collections/anime-campaign.jpg",
-    alt: "Composición de referencia para la colección BeDifferent por Anime",
-    note: "UNA NUEVA LÍNEA DE EXPRESIÓN, CON SU PROPIO LENGUAJE VISUAL.",
+    alt: "Recurso visual de la futura colección Anime de BeDifferent",
+    note: "UNA NUEVA EXPRESIÓN DE NUESTRA MENTALIDAD ESTÁ POR LLEGAR.",
     className: "collection-editorial-card collection-anime",
+    comingSoon: true,
   },
 ];
 
@@ -41,19 +41,22 @@ export function CollectionEditorial() {
       <div className="collection-editorial-grid">
         {collections.map((collection) => (
           <article className={collection.className} key={collection.name}>
-            <Link aria-label={`Explorar el catálogo: ${collection.name}`} className="collection-editorial-image" href="/catalogo">
-              {collection.backImage ? (
-                <span className="collection-image-duo">
-                  <span className="collection-image-side"><Image alt={collection.alt} className="collection-editorial-photo" height={1000} sizes="(max-width: 700px) 50vw, 25vw" src={collection.image} width={700} /><span>FRENTE</span></span>
-                  <span className="collection-image-side"><Image alt="Camiseta negra Original BeDifferent, vista posterior con la frase vertical" className="collection-editorial-photo" height={1000} sizes="(max-width: 700px) 50vw, 25vw" src={collection.backImage} width={700} /><span>ESPALDA</span></span>
-                </span>
-              ) : <Image alt={collection.alt} className="collection-editorial-photo" height={1100} sizes="(max-width: 700px) 100vw, 50vw" src={collection.image} width={1400} />}
-              <span className="collection-image-number">BD / {collection.number}</span>
-            </Link>
-            <div className="collection-editorial-meta">
+            {collection.comingSoon ? (
+              <div className="collection-editorial-image collection-editorial-image-upcoming">
+                <Image alt={collection.alt} className="collection-editorial-photo" height={2200} sizes="(max-width: 700px) 100vw, 50vw" src={collection.image} width={2011} />
+                <span className="collection-coming-soon">PRÓXIMAMENTE</span>
+                <span className="collection-image-number">BD / {collection.number}</span>
+              </div>
+            ) : (
+              <Link aria-label={`Explorar el catálogo: ${collection.name}`} className="collection-editorial-image" href="/catalogo">
+                <Image alt={collection.alt} className="collection-editorial-photo" height={1469} sizes="(max-width: 700px) 100vw, 50vw" src={collection.image} width={2200} />
+                <span className="collection-image-number">BD / {collection.number}</span>
+              </Link>
+            )}
+            <div className={`collection-editorial-meta${collection.comingSoon ? " collection-editorial-meta-upcoming" : ""}`}>
               <div><span className="eyebrow">COLECCIÓN / {collection.number}</span><h3>{collection.name}</h3></div>
               <p>{collection.note}</p>
-              <Link aria-label={`Ver catálogo para ${collection.name}`} className="collection-arrow" href="/catalogo"><ArrowUpRight aria-hidden="true" size={20} /></Link>
+              {collection.comingSoon ? null : <Link aria-label={`Ver catálogo para ${collection.name}`} className="collection-arrow" href="/catalogo"><ArrowUpRight aria-hidden="true" size={20} /></Link>}
             </div>
           </article>
         ))}

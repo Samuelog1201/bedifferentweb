@@ -195,8 +195,8 @@ test("brand fonts resolve to their configured families and load their WOFF2 file
       displayVariable: variables.getPropertyValue("--font-display").trim(),
       condensedVariable: variables.getPropertyValue("--font-condensed").trim(),
       bodyVariable: variables.getPropertyValue("--font-body").trim(),
-      heroDisplay: family(".hero-wordmark-be"),
-      heroHeading: family(".hero-wordmark-different"),
+      heroDisplay: family(".packaging-copy h2"),
+      heroHeading: family(".hero-headline"),
       collectionHeading: family(".collection-editorial-meta h3"),
       bodyText: family(".hero-bottom p"),
       checks: {
@@ -236,8 +236,8 @@ test("philosophy brand images load without cropping or color filters", async ({ 
     await page.goto("/nosotros");
 
     const images = page.locator(".philosophy-origin-image img, .philosophy-photo img");
-    await expect(images).toHaveCount(4);
-    for (const image of await images.all()) {
+    await expect(images).toHaveCount(3);
+    for (const [index, image] of (await images.all()).entries()) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate((element) => (element as HTMLImageElement).decode());
       const state = await image.evaluate((element) => {
@@ -252,7 +252,7 @@ test("philosophy brand images load without cropping or color filters", async ({ 
       });
       expect(state.naturalWidth).toBeGreaterThan(0);
       expect(state.naturalHeight).toBeGreaterThan(0);
-      expect(state.naturalWidth / state.naturalHeight).toBeCloseTo(1.5, 1);
+      expect(state.naturalWidth / state.naturalHeight).toBeCloseTo(index === 0 ? 1.5 : 2 / 3, 1);
       expect(state.objectFit).toBe("contain");
       expect(state.filter).toBe("none");
     }
@@ -271,6 +271,32 @@ test("collection image labels do not overlap the editorial index", async ({ page
       });
     }));
     expect(overlaps, `collection labels overlap at ${width}px`).toEqual([false, false]);
+  }
+});
+
+test("Original has one colorway card and Anime is a non-purchasable upcoming collection", async ({ page }) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    const cards = page.locator(".collection-editorial-card");
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0).getByRole("heading", { name: "ORIGINAL" })).toBeVisible();
+    await expect(cards.nth(0).locator("img")).toHaveAttribute("alt", /cuatro camisetas/i);
+    await expect(cards.getByRole("heading", { name: /ORIGINAL \/ COLORWAYS/i })).toHaveCount(0);
+    await expect(cards.nth(0).getByRole("link").first()).toHaveAttribute("href", "/catalogo");
+
+    const anime = cards.nth(1);
+    await expect(anime.getByRole("heading", { name: "ANIME" })).toBeVisible();
+    await expect(anime.getByText("PRÓXIMAMENTE")).toBeVisible();
+    await expect(anime.locator("a")).toHaveCount(0);
+    await expect(anime.getByText(/una nueva expresión de nuestra mentalidad está por llegar/i)).toBeVisible();
+
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth);
   }
 });
 

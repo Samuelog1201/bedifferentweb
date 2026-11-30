@@ -12,22 +12,16 @@ export const metadata: Metadata = {
 
 const disciplines = [
   {
-    image: "/images/brand/original-community.png",
-    alt: "Modelos hombre y mujer muestran las camisetas Original BeDifferent en colores negro, beige y gris, por delante y por detrás",
-    label: "DISTINTAS FORMAS DE SER",
+    image: "/images/editorial/community-squat.jpg",
+    alt: "Persona entrenando sentadillas con camiseta beige BeDifferent en un gimnasio",
+    label: "DISCIPLINA EN MOVIMIENTO",
+    className: "philosophy-photo philosophy-photo-training",
+  },
+  {
+    image: "/images/editorial/story-client.jpg",
+    alt: "Clienta en el gimnasio junto al empaque y los detalles de una entrega BeDifferent",
+    label: "UNA ENTREGA, UNA HISTORIA",
     className: "philosophy-photo philosophy-photo-community",
-  },
-  {
-    image: "/images/brand/original-woman-front.png",
-    alt: "Modelo con camiseta Original BeDifferent blanca, vista frontal y detalles de la prenda",
-    label: "ORIGINAL / FRENTE",
-    className: "philosophy-photo philosophy-photo-front",
-  },
-  {
-    image: "/images/brand/original-woman-back.png",
-    alt: "Modelo con camiseta Original BeDifferent blanca, vista posterior con el mensaje Discipline Makes the Difference",
-    label: "ORIGINAL / ESPALDA",
-    className: "philosophy-photo philosophy-photo-back",
   },
 ];
 
@@ -69,13 +63,13 @@ export default function AboutPage() {
           </div>
           <figure className="philosophy-origin-image">
             <Image
-              alt="Mockup original de camisetas BeDifferent en vistas frontales y posteriores, con sus diseños y colores originales"
-              height={1024}
+              alt="Clientes reciben su pedido BeDifferent durante una entrega en el gimnasio"
+              height={1469}
               sizes="(max-width: 700px) 100vw, 88vw"
-              src="/images/brand/original-story-mockup.png"
-              width={1536}
+              src="/images/editorial/community-delivery.jpg"
+              width={2200}
             />
-            <figcaption><span>BE DIFFERENT / ORIGINAL</span><span>FRENTE Y ESPALDA / DISEÑO ORIGINAL</span></figcaption>
+            <figcaption><span>BE DIFFERENT / HISTORIAS REALES</span><span>COMUNIDAD EN MOVIMIENTO</span></figcaption>
           </figure>
         </section>
 
