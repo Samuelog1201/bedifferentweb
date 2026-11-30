@@ -14,15 +14,27 @@ export const metadata: Metadata = {
 const disciplines = [
   {
     image: "/images/editorial/community-squat.jpg",
+    width: 1469,
+    height: 2200,
     alt: "Persona entrenando sentadillas con camiseta beige BeDifferent en un gimnasio",
     label: "DISCIPLINA EN MOVIMIENTO",
     className: "philosophy-photo philosophy-photo-training",
   },
   {
     image: "/images/editorial/story-client.jpg",
+    width: 1469,
+    height: 2200,
     alt: "Clienta en el gimnasio junto al empaque y los detalles de una entrega BeDifferent",
     label: "UNA ENTREGA, UNA HISTORIA",
     className: "philosophy-photo philosophy-photo-community",
+  },
+  {
+    image: "/images/editorial/more-than-clothing.jpg",
+    width: 2264,
+    height: 4069,
+    alt: "Equipo BeDifferent reunido en el gimnasio usando camisetas de la marca",
+    label: "MORE THAN CLOTHING.",
+    className: "philosophy-photo philosophy-photo-team",
   },
 ];
 
@@ -91,7 +103,14 @@ export default function AboutPage() {
             {disciplines.map((discipline) => (
               <figure className={discipline.className} key={discipline.label}>
                 <EditorialLightboxTrigger alt={discipline.alt} caption={discipline.label} src={discipline.image}>
-                  <Image alt={discipline.alt} height={1000} sizes="(max-width: 700px) 100vw, 33vw" src={discipline.image} width={780} />
+                  <Image
+                    alt={discipline.alt}
+                    height={discipline.height}
+                    quality={95}
+                    sizes="(max-width: 700px) 46vw, (max-width: 1400px) 31vw, 27vw"
+                    src={discipline.image}
+                    width={discipline.width}
+                  />
                 </EditorialLightboxTrigger>
                 <figcaption>{discipline.label}</figcaption>
               </figure>

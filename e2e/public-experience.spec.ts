@@ -290,7 +290,24 @@ test("philosophy brand images load without cropping or color filters", async ({ 
     await page.goto("/nosotros");
 
     const images = page.locator(".philosophy-origin-image img, .philosophy-photo img");
-    await expect(images).toHaveCount(3);
+    await expect(images).toHaveCount(4);
+    const deliveryFigure = await page.locator(".philosophy-origin-image").evaluate((figure) => {
+      const section = figure.closest("section")!;
+      const styles = getComputedStyle(section);
+      const availableWidth = section.clientWidth - Number.parseFloat(styles.paddingLeft) - Number.parseFloat(styles.paddingRight);
+      return { figureWidth: figure.getBoundingClientRect().width, availableWidth };
+    });
+    if (width > 700) {
+      expect(deliveryFigure.figureWidth / deliveryFigure.availableWidth).toBeGreaterThan(0.75);
+      expect(deliveryFigure.figureWidth / deliveryFigure.availableWidth).toBeLessThanOrEqual(0.85);
+    } else {
+      expect(deliveryFigure.figureWidth / deliveryFigure.availableWidth).toBeCloseTo(1, 1);
+    }
+    const disciplineSources = [
+      "/images/editorial/community-squat.jpg",
+      "/images/editorial/story-client.jpg",
+      "/images/editorial/more-than-clothing.jpg",
+    ];
     for (const [index, image] of (await images.all()).entries()) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate((element) => (element as HTMLImageElement).decode());
@@ -300,17 +317,101 @@ test("philosophy brand images load without cropping or color filters", async ({ 
         return {
           naturalWidth: imageElement.naturalWidth,
           naturalHeight: imageElement.naturalHeight,
+          renderedWidth: imageElement.getBoundingClientRect().width,
+          renderedHeight: imageElement.getBoundingClientRect().height,
+          currentSrc: imageElement.currentSrc,
+          devicePixelRatio: window.devicePixelRatio,
           objectFit: style.objectFit,
           filter: style.filter,
         };
       });
       expect(state.naturalWidth).toBeGreaterThan(0);
       expect(state.naturalHeight).toBeGreaterThan(0);
-      expect(state.naturalWidth / state.naturalHeight).toBeCloseTo(index === 0 ? 1.5 : 2 / 3, 1);
+      const sourceAspectRatio = index === 0 ? 1.5 : index === 3 ? 2264 / 4069 : 2 / 3;
+      expect(state.naturalWidth / state.naturalHeight).toBeCloseTo(sourceAspectRatio, 1);
       expect(state.objectFit).toBe("contain");
       expect(state.filter).toBe("none");
+      if (index === 0) expect(state.renderedWidth / state.renderedHeight).toBeCloseTo(1.5, 1);
+      if (index > 0) {
+        expect(state.renderedWidth / state.renderedHeight).toBeCloseTo(2 / 3, 1);
+        const source = new URL(await image.getAttribute("src") ?? "", "http://localhost");
+        expect(source.searchParams.get("url")).toBe(disciplineSources[index - 1]);
+        expect(await image.getAttribute("sizes")).toBe("(max-width: 700px) 46vw, (max-width: 1400px) 31vw, 27vw");
+        expect(await image.getAttribute("srcset")).toContain("q=95");
+        const optimizedSource = new URL(state.currentSrc);
+        expect(optimizedSource.searchParams.get("q")).toBe("95");
+        expect(Number(optimizedSource.searchParams.get("w"))).toBeGreaterThanOrEqual(
+          state.renderedWidth * state.devicePixelRatio * 0.85,
+        );
+      }
+    }
+
+    if (width === 1280) {
+      const teamTrigger = page.getByRole("button", { name: "Ampliar fotografía: MORE THAN CLOTHING." });
+      await teamTrigger.click();
+      const dialog = page.getByRole("dialog", { name: "Fotografía ampliada" });
+      await expect(dialog.getByText("MORE THAN CLOTHING.")).toBeVisible();
+      await expect.poll(() => dialog.locator(".editorial-lightbox-image").evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await dialog.getByRole("button", { name: "Cerrar fotografía ampliada" }).click();
     }
   }
+});
+
+test("public copy stays visible on load, while scrolling, with reduced motion, and without JavaScript", async ({ page, browser }) => {
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: width === 768 ? "reduce" : "no-preference" });
+
+    for (const route of ["/", "/catalogo", "/nosotros"]) {
+      await page.goto(route);
+      const copy = page.locator("main h1, main h2, main p:not(.sr-only)");
+      await expect(copy.first()).toBeVisible();
+      await expect(page.locator("[data-motion-state]")).toHaveCount(0);
+
+      for (const direction of [1, -1]) {
+        await page.evaluate((scrollDirection) => {
+          window.scrollTo(0, scrollDirection > 0 ? document.documentElement.scrollHeight : 0);
+        }, direction);
+        await expect(page.locator("main h1, main h2").first()).toHaveCSS("opacity", "1");
+        const hiddenCopy = await copy.evaluateAll((elements) => elements.filter((element) => {
+          const style = getComputedStyle(element);
+          return style.opacity === "0" || style.visibility === "hidden" || style.display === "none";
+        }).length);
+        expect(hiddenCopy, `${route} copy hidden at ${width}px while scrolling ${direction}`).toBe(0);
+      }
+    }
+
+    await page.goto("/nosotros");
+    await expect(page.locator(".philosophy-vision-content > p:last-child")).toContainText(
+      "Queremos que BeDifferent sea más que una marca de ropa.",
+    );
+    const principles = page.locator(".philosophy-pillar-grid");
+    const columns = await principles.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
+    expect(columns).toBe(width > 1000 ? 4 : width <= 420 ? 1 : 2);
+    await expect(principles.locator(".philosophy-pillar")).toHaveCount(4);
+  }
+
+  const noJavaScriptContext = await browser.newContext({ javaScriptEnabled: false });
+  const noJavaScript = await noJavaScriptContext.newPage();
+  for (const route of ["/", "/catalogo", "/nosotros"]) {
+    await noJavaScript.goto(route);
+    await expect(noJavaScript.locator("main h1, main h2").first()).toBeVisible();
+  }
+  await expect(noJavaScript.locator(".philosophy-vision-content > p:last-child")).toContainText(
+    "sin importar sus diferencias",
+  );
+  await noJavaScriptContext.close();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const primaryNavigation = page.getByRole("navigation", { name: "Navegación principal" });
+  await primaryNavigation.getByRole("link", { name: "Filosofía", exact: true }).click();
+  await expect(page).toHaveURL(/\/nosotros$/);
+  await expect(page.locator(".philosophy-vision-content > p:last-child")).toBeVisible();
+  await primaryNavigation.getByRole("link", { name: "Catálogo", exact: true }).click();
+  await expect(page).toHaveURL(/\/catalogo$/);
+  await expect(page.getByRole("heading", { name: /Vístete diferente/i })).toBeVisible();
 });
 
 test("collection image labels do not overlap the editorial index", async ({ page }) => {
